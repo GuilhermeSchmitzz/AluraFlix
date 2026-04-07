@@ -1,0 +1,471 @@
+/* Netflix-inspired styles */
+
+/* Variáveis CSS para Dark Mode (padrão) */
+:root {
+    --bg-color: #000000;
+    --text-color: #ffffff;
+    --primary-color: #e50914;
+    --border-hover: #ffffff;
+}
+
+/* Variáveis CSS para Light Mode */
+html[data-theme="light"] {
+    --bg-color: #f5f5f5;
+    --text-color: #1a1a1a;
+    --primary-color: #c41e3a;
+    --border-hover: #333333;
+}
+
+body {
+    /* Define cor de fundo usando variável */
+    background-color: var(--bg-color);
+    /* Define cor do texto usando variável */
+    color: var(--text-color);
+    /* Define a família de fontes padrão */
+    font-family: 'Merriweather' sans-serif, serif;
+    /* Remove margem padrão */
+    margin: 0;
+    /* Remove preenchimento padrão */
+    padding: 0;
+    /* Faz a altura mínima ocupar toda a viewport */
+    min-height: 100vh;
+    /* Ativa flexbox para alinhamento */
+    display: flex;
+    /* Centraliza itens verticalmente */
+    align-items: center;
+    /* Centraliza itens horizontalmente */
+    justify-content: center;
+    /* Define cursor padrão do Windows em toda a página */
+    cursor: default;
+    /* Transição suave ao trocar tema */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+main {
+    /* Alinha o conteúdo ao centro */
+    text-align: center;
+    /* Define largura máxima do container */
+    max-width: 800px;
+    /* Faz a largura ocupar 100% do espaço disponível */
+    width: 100%;
+    /* Adiciona espaço interno */
+    padding: 20px;
+    /* Move o conteúdo para cima (reposiciona o título e perfis acima da posição original) */
+    margin-top: -80px;
+}
+
+/* Container flexível que agrupa os perfis e o botão de gerenciar em coluna */
+.profiles-section {
+    /* Ativa o layout flexbox */
+    display: flex;
+    /* Organiza os itens em coluna (vertical) */
+    flex-direction: column;
+    /* Centraliza os itens horizontalmente */
+    align-items: center;
+    /* Cria espaçamento de 2rem (32px) entre a lista de perfis e o botão */
+    gap: 6rem;
+}
+
+h1 {
+    /* Define o tamanho da fonte */
+    font-size: 4rem;
+    /* Define cor de texto usando variável */
+    color: var(--primary-color);
+    /* Adiciona espaço abaixo do título */
+    margin-bottom: 2.5rem;
+    /* Define o peso/espessura da fonte como negrito */
+    font-weight: bold;
+}
+
+/* Botão de toggle do tema */
+.theme-toggle {
+    /* Posiciona no canto superior direito */
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    /* Estilo visual */
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    /* Transição suave */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Sombra */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    /* Z-index para aparecer acima de tudo */
+    z-index: 1000;
+}
+
+.theme-toggle:hover {
+    /* Efeito ao passar o mouse */
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+}
+
+.theme-toggle:active {
+    /* Efeito ao clicar */
+    transform: scale(0.95);
+}
+
+.profiles-container {
+    /* Remove os bullets de lista */
+    list-style: none;
+    /* Remove preenchimento padrão da lista */
+    padding: 0;
+    /* Remove margem padrão da lista */
+    margin: 0;
+}
+
+.profiles-row {
+    /* Remove os bullets de lista */
+    list-style: none;
+    /* Remove preenchimento padrão */
+    padding: 0;
+    /* Remove margem padrão */
+    margin: 0;
+}
+
+.profiles {
+    /* Ativa layout flexbox para disposição horizontal */
+    display: flex;
+    /* Centraliza os perfis horizontalmente */
+    justify-content: center;
+    /* Adiciona espaçamento entre os itens */
+    gap: 2rem;
+    /* Remove os bullets de lista ordenada */
+    list-style: none;
+    /* Remove preenchimento padrão da lista */
+    padding: 0;
+    /* Remove margem padrão da lista */
+    margin: 0;
+}
+
+.profile {
+    /* Remove estilo de lista */
+    list-style: none;
+    /* Ativa transição suave de 0.3s com efeito ease para transformações */
+    transition: transform 0.3s ease;
+    /* Alinha o conteúdo ao centro */
+    text-align: center;
+}
+
+.profile:hover {
+    /* Aumenta o tamanho da imagem em 15% ao passar o mouse */
+    transform: scale(1.15);
+}
+
+.profile img {
+    /* Define largura da imagem */
+    width: 150px;
+    /* Define altura da imagem */
+    height: 150px;
+    /* Faz a imagem ocupar o espaço mantendo proporção */
+    object-fit: cover;
+    /* Adiciona cantos arredondados de 8px */
+    border-radius: 8px;
+    /* Adiciona borda transparente por padrão */
+    border: 1px solid transparent;
+}
+
+.profile:hover img {
+    /* Muda a cor da borda usando variável */
+    border-color: var(--border-hover);
+}
+
+.profile figcaption {
+    /* Adiciona espaço acima do caption/legendas */
+    margin-top: 0.5rem;
+    /* Define o tamanho da fonte do caption */
+    font-size: 1.5rem;
+    /* Define o peso/espessura da fonte como semi-bold */
+    font-weight: 500;
+}
+
+/* ===== BOTÃO GERENCIAR PERFIS ===== */
+/* Estilo principal do botão de gerenciar perfis com fundo da página e borda fina */
+.manage-profiles-btn {
+    /* Define cor de fundo igual à da página */
+    background-color: var(--bg-color);
+    /* Define cor do texto em cinza */
+    color: #999999;
+    /* Define borda fina (1px) em cinza */
+    border: 1px solid #999999;
+    /* Arredonda ligeiramente os cantos do botão */
+    border-radius: 4px;
+    /* Adiciona espaçamento interno: 12px acima/abaixo, 32px esquerda/direita */
+    padding: 12px 32px;
+    /* Define tamanho da fonte do texto do botão */
+    font-size: 1.3rem;
+    /* Define peso/espessura da fonte como negrito */
+    font-weight: 600;
+    /* Muda o cursor para indicar que é clicável */
+    cursor: pointer;
+    /* Faz todas as mudanças de estilo acontecerem com transição suave de 0.3s */
+    transition: all 0.3s ease;
+    /* Herda a fonte do elemento pai */
+    font-family: inherit;
+    /* Remove sombra padrão dos botões */
+    box-shadow: none;
+}
+
+/* Estilo do botão ao passar o mouse (hover) */
+.manage-profiles-btn:hover {
+    /* Mantém a cor de fundo igual à da página */
+    background-color: var(--bg-color);
+    /* Muda a cor da borda para branco/cor de borda ao hover */
+    border-color: var(--border-hover);
+    /* Muda a cor do texto para branco/cor de borda ao hover */
+    color: var(--border-hover);
+    /* Aumenta o tamanho do botão em 5% para criar efeito de expansão */
+    transform: scale(1.05);
+}
+
+/* Estilo do botão quando está sendo clicado (active) */
+.manage-profiles-btn:active {
+    /* Reduz o tamanho do botão em 2% para criar efeito de pressão */
+    transform: scale(0.98);
+}
+
+/* ===== MEDIA QUERIES - RESPONSIVIDADE ===== */
+
+/* Mobile - Smartphones pequenos (a partir de 300px) - LAYOUT 2x2 */
+@media (min-width: 300px) and (max-width: 480px) {
+    h1 {
+        /* Reduz tamanho do título para telas pequenas */
+        font-size: 2rem;
+        /* Reduz a margem inferior */
+        margin-bottom: 1.5rem;
+    }
+
+    main {
+
+        /* Aumenta a margem superior para melhor espaçamento em telas pequenas */
+        margin-top: 10px;
+        margin-bottom: 20px;
+        /* Reduz padding para economizar espaço */
+        padding: 15px;
+        /* Define largura máxima para mobile */
+        max-width: 400px;
+    }
+
+    .profiles {
+        /* Ativa wrapping para 2 colunas */
+        flex-wrap: wrap;
+        /* Reduz o gap entre itens */
+        gap: 1.5rem;
+    }
+
+    .profile {
+        /* Força 2 colunas: cada profile ocupa 50% - gap */
+        flex-basis: calc(50% - 0.75rem);
+    }
+
+    ul { 
+
+        gap: 7rem;
+
+    }
+
+    .profile img {
+        /* Reduz o tamanho das imagens */
+        width: 120px;
+        height: 120px;
+    }
+
+    .profile figcaption {
+        /* Reduz tamanho da fonte do nome */
+        font-size: 1.1rem;
+    }
+}
+
+/* Mobile - Smartphones médios (481px até 768px) - LAYOUT 2x2 */
+@media (min-width: 481px) and (max-width: 768px) {
+    h1 {
+        /* Tamanho intermediário do título */
+        font-size: 2.5rem;
+        /* Ajusta margem */
+        margin-bottom: 2rem;
+    }
+
+    main {
+        /* Padding moderado */
+        padding: 20px;
+        /* Define largura máxima para tablets */
+        max-width: 600px;
+    }
+
+    .profiles {
+        /* Permite wrapping em 2 colunas */
+        flex-wrap: wrap;
+        /* Espaçamento moderado */
+        gap: 1.5rem;
+    }
+
+    .profile {
+        /* Força 2 colunas */
+        flex-basis: calc(50% - 0.75rem);
+    }
+
+ul { 
+
+    gap: 7rem;
+
+}
+
+    .profile img {
+        /* Tamanho médio das imagens */
+        width: 140px;
+        height: 140px;
+    }
+
+    .profile figcaption {
+        /* Tamanho intermediário da fonte */
+        font-size: 1.3rem;
+    }
+
+    .profile:hover {
+        /* Mantém o efeito hover */
+        transform: scale(1.1);
+    }
+}
+
+/* Tablet - Dispositivos tablet (769px até 1024px) - LAYOUT 2x2 */
+@media (min-width: 769px) and (max-width: 1024px) {
+    h1 {
+        /* Tamanho aumentado para tablets */
+        font-size: 3.5rem;
+        margin-bottom: 2.5rem;
+    }
+
+    main {
+        /* Largura máxima apropriada para tablets */
+        max-width: 700px;
+        padding: 25px;
+    }
+
+    .profiles {
+        /* Flexbox com wrap para 2 colunas */
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+
+ul { 
+
+    gap: 7rem;
+
+}
+
+    .profile {
+        /* Força 2 colunas */
+        flex-basis: calc(50% - 1rem);
+    }
+
+    .profile img {
+        /* Tamanho maior das imagens */
+        width: 160px;
+        height: 160px;
+    }
+
+    .profile figcaption {
+        font-size: 1.4rem;
+    }
+}
+
+/* Desktop - Telas grandes (acima de 1025px) - LAYOUT 4 PERFIS EM UMA LINHA */
+@media (min-width: 1025px) {
+    h1 {
+        /* Tamanho original para desktops */
+        font-size: 4rem;
+        margin-bottom: 2.5rem;
+    }
+
+    main {
+        /* Largura máxima original */
+        max-width: 1400px;
+        padding: 20px;
+    }
+
+    .profiles-section {
+        /* Garante que o container de perfis ocupe 100% da largura */
+        width: 100%;
+    }
+
+    .profiles-container {
+        /* Faz os perfis aparecerem em 4 colunas em uma linha */
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        gap: 2rem;
+        /* Remove comportamento de lista */
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+    }
+
+    .profiles-row {
+        /* Faz as linhas desaparecerem visualmente */
+        display: contents !important;
+        list-style: none;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .profiles {
+        /* Faz a lista ordenada desaparecer visualmente */
+        display: contents !important;
+        list-style: none;
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 0 !important;
+        flex-wrap: initial !important;
+        justify-content: initial !important;
+    }
+
+    .profile {
+        /* Perfil é exibido normalmente */
+        list-style: none;
+    }
+
+    .profile img {
+        /* Tamanho original */
+        width: 150px;
+        height: 150px;
+    }
+
+    .profile figcaption {
+        /* Tamanho original */
+        font-size: 1.5rem;
+    }
+
+    .profile:hover {
+        /* Efeito hover mais pronunciado em desktop */
+        transform: scale(1.15);
+    }
+}
+
+/* Ultra-wide screens (acima de 1400px) - LAYOUT 4 PERFIS EM UMA LINHA */
+@media (min-width: 1400px) {
+    main {
+        /* Permite aproveitar telas bem largas */
+        max-width: 1400px;
+    }
+
+    .profiles-container {
+        /* Mantém grid com 4 colunas */
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        /* Aumenta gap em telas muito largas */
+        gap: 3rem;
+    }
+
+    .profile img {
+        /* Imagens um pouco maiores */
+        width: 180px;
+        height: 180px;
+    }
+}

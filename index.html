@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aluraflix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Alternar modo escuro/claro">🌙</button>
+    <main>
+        <h1>Quem está assistindo?</h1>
+        <!-- Container que agrupa a lista de perfis e o botão de gerenciar, permitindo espaçamento entre eles -->
+        <div class="profiles-section">
+            <ul class="profiles-container">
+
+                <li class="profile">
+                    <a href="catalogo/catalogo.html?perfil=Guilherme&img=../assets/Guilherme.jpeg"
+                        style="text-decoration:none; color:inherit;">
+                        <figure>
+                            <img src="assets/Guilherme.jpeg">
+                            <figcaption>Guilherme</figcaption>
+                        </figure>
+                    </a>
+                </li>
+
+                <li class="profile">
+                    <a href="catalogo/catalogo.html?perfil=Gabrielle&img=../assets/Gabrielle.jpeg"
+                        style="text-decoration:none; color:inherit;">
+                        <figure>
+                            <img src="assets/Gabrielle.jpeg">
+                            <figcaption>Gabrielle</figcaption>
+                        </figure>
+                    </a>
+                </li>
+
+                <li class="profile">
+                    <a href="catalogo/catalogo.html?perfil=Ravena&img=../assets/ravena.jpeg"
+                        style="text-decoration:none; color:inherit;">
+                        <figure>
+                            <img src="assets/ravena.jpeg">
+                            <figcaption>Ravena</figcaption>
+                        </figure>
+                    </a>
+                </li>
+
+                <li class="profile">
+                    <a href="catalogo/catalogo.html?perfil=Floquinho&img=../assets/Floquinho.jpg"
+                        style="text-decoration:none; color:inherit;">
+                        <figure>
+                            <img src="assets/Floquinho.jpg">
+                            <figcaption>Floquinho</figcaption>
+                        </figure>
+                    </a>
+                </li>
+
+            </ul>
+            <!-- Botão para abrir o gerenciador de perfis com estilo Netflix -->
+            <button id="manage-profiles" class="manage-profiles-btn">Gerenciar Perfis</button>
+        </div>
+    </main>
+
+    <script src="js/index.js"></script>
+</body>
+
+</html>
